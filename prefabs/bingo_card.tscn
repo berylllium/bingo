@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ciylkigmu8lah" path="res://scripts/bingo_card.gd" id="1_1eo2h"]
 [ext_resource type="TileSet" uid="uid://cjk1uc3fhuv2l" path="res://tilesets/default_bingo_card_tileset.tres" id="2_fjwwn"]
 
-[node name="Node2D" type="Node2D" unique_id=1614465350]
+[node name="bingo_card" type="Node2D" unique_id=1614465350]
 texture_filter = 1
 script = ExtResource("1_1eo2h")
 tileset = ExtResource("2_fjwwn")

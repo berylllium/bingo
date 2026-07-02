@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 
 class_name BingoCard
@@ -14,10 +15,24 @@ const CORNER_BOTTOM_LEFT := Vector2i(3, 1)
 
 const GRID := Vector2i(0, 2)
 
-@export var grid_width: int = 5
-@export var grid_height: int = 5
+@export_range(3, 50) var grid_width: int = 5:
+	set(value):
+		assert(value >= 3)
 
-@export var tileset: TileSet
+		grid_width = value
+		update_grid_size()
+
+@export_range(3, 50) var grid_height: int = 5:
+	set(value):
+		assert(value >= 3)
+
+		grid_height = value
+		update_grid_size()
+
+@export var tileset: TileSet:
+	set(value):
+		tileset = value
+		update_tileset_source()
 
 var tileset_source: TileSetAtlasSource
 
@@ -28,9 +43,16 @@ func _ready() -> void:
 
 func update_tileset_source() -> void:
 	tileset_source = tileset.get_source(0) as TileSetAtlasSource
+	queue_redraw()
+
+
+func update_grid_size() -> void:
+	queue_redraw()
 
 
 func _draw() -> void:
+	draw_set_transform(Vector2(grid_width, grid_height) * tileset.tile_size.x / -2)
+
 	for y in range(grid_height):
 		for x in range(grid_width):
 			var at := Vector2i(x, y)
