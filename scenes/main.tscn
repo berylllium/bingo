@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cww1ni2l5ts48"]
+
+[ext_resource type="PackedScene" uid="uid://bkr6adw5jmwsm" path="res://prefabs/bingo_card.tscn" id="1_o5qli"]
+
+[node name="main" type="Node2D" unique_id=997719612]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=343057372]
+zoom = Vector2(5.205, 5.205)
+
+[node name="Node2D" parent="." unique_id=1614465350 instance=ExtResource("1_o5qli")]
+position = Vector2(-53, -41)
