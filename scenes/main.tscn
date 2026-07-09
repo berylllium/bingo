@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://cww1ni2l5ts48"]
 
 [ext_resource type="PackedScene" uid="uid://bkr6adw5jmwsm" path="res://prefabs/bingo_card.tscn" id="1_o5qli"]
+[ext_resource type="TileSet" uid="uid://cjk1uc3fhuv2l" path="res://tilesets/default_bingo_card_tileset.tres" id="2_0wfyh"]
 
 [node name="main" type="Node2D" unique_id=997719612]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=343057372]
 
 [node name="bingo_card" parent="." unique_id=1614465350 instance=ExtResource("1_o5qli")]
-grid_width = 9
+grid_width = 6
+grid_height = 8
+tileset = ExtResource("2_0wfyh")
