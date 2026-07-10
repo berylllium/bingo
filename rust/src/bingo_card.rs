@@ -32,6 +32,7 @@ const CORNER_BOTTOM_LEFT: Vector2i = Vector2i { x: 3, y: 1 };
 
 const GRID: Vector2i = Vector2i { x: 0, y: 2 };
 
+
 #[godot_api]
 impl BingoCard {
     #[func]
@@ -56,12 +57,15 @@ impl ISprite2D for BingoCard {
     fn ready(&mut self) {
         self.tileset_source = Some(self.tileset.get_source(0).unwrap().clone().cast());
 
-        self.base_mut().queue_redraw();
+        // self.base_mut().queue_redraw();
     }
 
     fn draw(&mut self) {
         let width = self.grid_width + 2;
         let height = self.grid_height + 2;
+
+        godot_print!("{}", self.grid_width);
+        godot_print!("{}", self.grid_height);
 
         let root_pos = Vector2i::new(width, height) * self.tileset.get_tile_size().x / -2;
 
