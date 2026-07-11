@@ -1,5 +1,6 @@
 use godot::{
-    classes::{ISprite2D, Sprite2D, TileSet, TileSetAtlasSource},
+    classes::{Font, ISprite2D, Sprite2D, TileSet, TileSetAtlasSource},
+    global::HorizontalAlignment,
     prelude::*,
 };
 
@@ -10,6 +11,9 @@ struct BingoCard {
     grid_width: i32,
     #[export(range=(3.0, 50.0))]
     grid_height: i32,
+
+    #[export]
+    font: OnEditor<Gd<Font>>,
 
     #[export]
     #[var(set)]
@@ -32,7 +36,6 @@ const CORNER_BOTTOM_LEFT: Vector2i = Vector2i { x: 3, y: 1 };
 
 const GRID: Vector2i = Vector2i { x: 0, y: 2 };
 
-
 #[godot_api]
 impl BingoCard {
     #[func]
@@ -50,6 +53,7 @@ impl ISprite2D for BingoCard {
             grid_height: 3,
             tileset: OnEditor::default(),
             tileset_source: None,
+            font: OnEditor::default(),
             base,
         };
     }
@@ -93,6 +97,23 @@ impl ISprite2D for BingoCard {
                 };
 
                 self.draw_tile(at, coord);
+
+                if coord == GRID {
+                    let tile_size = self.tileset.get_tile_size().cast_float().x;
+                    let symbol = "7";
+
+                    let symbol_size = self.font.get_string_size(symbol) + Vector2::new(0.0, 4.0);
+
+                    godot_print!("{symbol_size}");
+
+                    let symbol_offset = Vector2::new(0.0, 1.0) * tile_size
+                        + Vector2::splat(tile_size / 2.0)
+                        - Vector2::new(symbol_size.x / 2.0, symbol_size.y / 2.0);
+
+                    let start_pos = at.cast_float() * tile_size + symbol_offset;
+
+                    self.base().draw_string(&*self.font, start_pos, symbol);
+                }
             }
         }
     }
