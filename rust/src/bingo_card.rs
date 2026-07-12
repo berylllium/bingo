@@ -1,8 +1,9 @@
 use godot::{
     classes::{Font, ISprite2D, Sprite2D, TileSet, TileSetAtlasSource},
-    global::HorizontalAlignment,
     prelude::*,
 };
+
+use crate::bingo_state::BingoState;
 
 #[derive(GodotClass)]
 #[class(base=Sprite2D)]
@@ -60,6 +61,8 @@ impl ISprite2D for BingoCard {
 
     fn ready(&mut self) {
         self.tileset_source = Some(self.tileset.get_source(0).unwrap().clone().cast());
+
+        let bingo_state = BingoState::new(1);
 
         // self.base_mut().queue_redraw();
     }

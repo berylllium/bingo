@@ -8,3 +8,5 @@ crate-type = ["cdylib"]
 
 [dependencies]
 godot = "0.5.4"
+rand = "0.10.2"
+rand_pcg = "0.10.2"
