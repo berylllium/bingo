@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bkr6adw5jmwsm" path="res://prefabs/bingo_card.tscn" id="1_o5qli"]
 [ext_resource type="TileSet" uid="uid://cjk1uc3fhuv2l" path="res://tilesets/default_bingo_card_tileset.tres" id="2_0wfyh"]
 [ext_resource type="FontFile" uid="uid://c3tlaline3jxg" path="res://font/Jersey10-Regular.ttf" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c37hbimga5myx" path="res://prefabs/bingo_surprise.tscn" id="4_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://dshfxpxsb8tib" path="res://assets/audio/bingo.mp3" id="5_tefeu"]
 
 [node name="main" type="Node2D" unique_id=997719612]
 
@@ -14,3 +16,6 @@ grid_width = 5
 grid_height = 5
 font = ExtResource("2_sugp2")
 tileset = ExtResource("2_0wfyh")
+
+[node name="bingo_surprise" parent="." unique_id=2012466127 instance=ExtResource("4_tbgi4")]
+stream = ExtResource("5_tefeu")

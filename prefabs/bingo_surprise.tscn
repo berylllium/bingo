@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c37hbimga5myx"]
+
+[ext_resource type="Script" uid="uid://bql14cnig0gbr" path="res://scenes/bingo_surprise.gd" id="1_xeobl"]
+
+[node name="bingo_surprise" type="AudioStreamPlayer" unique_id=2012466127]
+script = ExtResource("1_xeobl")
